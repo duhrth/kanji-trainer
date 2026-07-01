@@ -15,6 +15,8 @@ export default function App() {
   const [status, setStatus] = useState<null | "correct" | "wrong">(null);
 
   const card = kanji[index];
+  const progress = ((index + 1) / kanji.length) * 100;
+const total = kanji.length;
 
   function nextCard() {
     setInput("");
@@ -48,19 +50,32 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-zinc-950 text-white">
 
-      <div className="text-sm text-zinc-400 mb-4">
-        {card.level}
-      </div>
+      <div className="text-sm text-zinc-400 mb-2">
+  {card.level}
+</div>
 
-      <div className="text-6xl mb-6">
-        {card.character}
-      </div>
+<div className="w-80 mb-6">
+  <div className="flex justify-between text-xs text-zinc-400 mb-1">
+    <span>{index + 1} / {total} · {Math.round(progress)}%</span>
+  </div>
+
+  <div className="w-full bg-zinc-800 rounded-full h-2">
+    <div
+      className="bg-green-500 h-2 rounded-full transition-all duration-300"
+      style={{ width: `${progress}%` }}
+    />
+  </div>
+</div>
+
+<div className="text-6xl mb-6">
+  {card.character}
+</div>
 
       <input
   className="px-4 py-2 rounded bg-zinc-800 text-white outline-none text-center"
   value={input}
   onChange={(e) => {
-  const hira = wanakana.toHiragana(e.target.value);
+  const hira = wanakana.toHiragana(e.target.value, { IMEMode: true });
   setInput(hira);
 
   if (hira.trim() === card.answer) {
